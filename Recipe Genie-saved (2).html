@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gourmet Collection | Artisanal Recipes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#1c1c1c',
+                        'accent': '#d97706', // Warm Amber
+                        'cream': '#fdfcf7',
+                        'muted': '#71717a',
+                    },
+                    fontFamily: {
+                        display: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-up': 'fadeUp 0.8s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .recipe-gradient {
+            background: linear-gradient(135deg, #fdfcf7 0%, #f3f4f6 100%);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d97706;
+            border-radius: 10px;
+        }
+
+        .step-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hero-pattern {
+            background-color: #1c1c1c;
+            background-image: radial-gradient(#d97706 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-cream font-sans text-primary custom-scrollbar overflow-x-hidden">
+
+    <!-- Navigation / Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-card px-6 py-4 flex justify-between items-center transition-all duration-300">
+        <div class="text-2xl font-display italic font-bold tracking-tight text-accent">
+            Culinary<span class="text-primary">Art</span>
+        </div>
+        <nav class="hidden md:flex space-x-8 font-semibold text-sm uppercase tracking-widest">
+            <a href="#recipe-0" class="hover:text-accent transition-colors">Morning</a>
+            <a href="#recipe-1" class="hover:text-accent transition-colors">Roasted</a>
+            <a href="#recipe-2" class="hover:text-accent transition-colors">Seafood</a>
+            <a href="#recipe-3" class="hover:text-accent transition-colors">Skillet</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden hero-pattern">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/20 to-primary/80"></div>
+        <div class="relative z-10 text-center px-4 animate-fade-up">
+            <h1 class="text-5xl md:text-8xl font-display italic text-white mb-6">Epicurean Dreams</h1>
+            <p class="text-amber-200 text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed mb-8">
+                A curated journey through flavors, textures, and the art of home cooking.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#recipe-0" class="bg-accent text-white px-8 py-3 rounded-full font-bold hover:bg-amber-600 transition-all transform hover:scale-105">Explore Recipes</a>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 text-white animate-float">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </section>
+
+    <!-- Recipe Gallery -->
+    <main class="max-w-7xl mx-auto px-4 md:px-8 py-20 space-y-32">
+
+        <!-- Recipe 1: French Toast -->
+        <article id="recipe-0" class="grid md:grid-cols-12 gap-8 items-center group">
+            <div class="md:col-span-7 overflow-hidden rounded-3xl shadow-2xl relative">
+                <div class="aspect-video bg-zinc-200">
+                    <img src='https://opal.google/board/blobs/d4a3e596-5918-4b74-bbc3-32a893018b83' alt='Golden Banana French Toast' class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                </div>
+                <div class="absolute top-4 left-4 bg-accent text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-widest">Breakfast Classic</div>
+            </div>
+            <div class="md:col-span-5 space-y-6">
+                <h2 class="text-4xl md:text-5xl font-display italic leading-tight">Golden Banana <br/><span class="text-accent">French Toast</span></h2>
+                <div class="h-1 w-20 bg-accent"></div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="glass-card p-4 rounded-2xl">
+                        <h4 class="font-bold text-xs uppercase text-muted mb-2">Ingredients</h4>
+                        <ul class="text-sm space-y-1">
+                            <li>• 4 thick bread slices</li>
+                            <li>• 2 ripe bananas</li>
+                            <li>• 2 eggs</li>
+                            <li>• 1/2 cup milk</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card p-4 rounded-2xl flex flex-col justify-center">
+                        <span class="text-accent font-display text-2xl italic">20m</span>
+                        <span class="text-xs uppercase font-bold text-muted">Total Time</span>
+                    </div>
+                </div>
+                <details class="group/steps glass-card rounded-2xl">
+                    <summary class="flex justify-between items-center p-4 cursor-pointer font-bold uppercase text-sm">
+                        Preparation Method
+                        <span class="transition-transform group-open/steps:rotate-180">↓</span>
+                    </summary>
+                    <div class="p-6 pt-0 text-muted leading-relaxed space-y-4">
+                        <p>1. Whisk eggs, milk, and salt in a shallow bowl.</p>
+                        <p>2. Mash one banana into the mix. Slice the second for topping.</p>
+                        <p>3. Soak bread for 10s per side. Fry in oil for 3-4 mins until golden.</p>
+                        <p>4. Sauté banana rounds briefly in the pan and serve warm.</p>
+                    </div>
+                </details>
+            </div>
+        </article>
+
+        <!-- Recipe 2: Poultry Medley -->
+        <article id="recipe-1" class="grid md:grid-cols-12 gap-8 items-center group">
+            <div class="md:col-span-5 md:order-1 space-y-6">
+                <h2 class="text-4xl md:text-5xl font-display italic leading-tight">Crispy Roasted <br/><span class="text-accent">Poultry Medley</span></h2>
+                <div class="h-1 w-20 bg-accent"></div>
+                <div class="glass-card p-6 rounded-2xl shadow-sm">
+                    <h4 class="font-bold text-sm uppercase text-muted mb-4 border-b pb-2">What you'll need</h4>
+                    <div class="grid grid-cols-2 gap-y-2 text-sm">
+                        <p>6 Chicken Wings</p>
+                        <p>4 Drumsticks</p>
+                        <p>3 cups Root Veggies</p>
+                        <p>3 tbsp Oil</p>
+                        <p>Salt & Pepper</p>
+                    </div>
+                </div>
+                <div class="bg-primary p-6 rounded-2xl text-white shadow-xl">
+                    <h4 class="text-accent font-bold text-sm uppercase mb-3">Chef's Instructions</h4>
+                    <div class="space-y-3 text-sm opacity-90">
+                        <p><span class="text-accent font-bold">01.</span> Preheat oven to 400°F (200°C).</p>
+                        <p><span class="text-accent font-bold">02.</span> Pat chicken dry for ultimate crispiness.</p>
+                        <p><span class="text-accent font-bold">03.</span> Toss chicken and chopped veggies in oil/seasoning.</p>
+                        <p><span class="text-accent font-bold">04.</span> Roast for 35-45 mins, flipping halfway through.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="md:col-span-7 md:order-2 overflow-hidden rounded-3xl shadow-2xl relative">
+                <div class="aspect-[4/5] md:aspect-square lg:aspect-video bg-zinc-200">
+                    <img src='https://opal.google/board/blobs/dade14eb-6427-417b-b2ba-81225a198af9' alt='Roasted Poultry' class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                </div>
+                <div class="absolute bottom-6 right-6 glass-card px-6 py-4 rounded-xl text-center">
+                    <p class="text-xs uppercase font-bold text-muted">Temp</p>
+                    <p class="text-2xl font-display italic text-accent">165°F</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Recipe 3: Catfish Club -->
+        <article id="recipe-2" class="glass-card rounded-[3rem] overflow-hidden grid md:grid-cols-2 gap-0 shadow-2xl">
+            <div class="p-8 md:p-16 flex flex-col justify-center space-y-8 order-2 md:order-1">
+                <header>
+                    <span class="text-accent font-bold uppercase tracking-tighter text-sm italic">Fresh & Crunchy</span>
+                    <h2 class="text-4xl md:text-5xl font-display italic mt-2">Toasted Catfish Salad & <span class="text-accent">Egg Club</span></h2>
+                </header>
+                
+                <div class="space-y-6">
+                    <div class="border-l-4 border-accent pl-6 italic text-muted">
+                        "A sophisticated take on the classic club, featuring smoky catfish salad and a perfectly runny egg."
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-xs uppercase tracking-widest text-muted">Ingredients List</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-cream rounded-full text-xs font-semibold border border-accent/20">Catfish Salad</span>
+                            <span class="px-3 py-1 bg-cream rounded-full text-xs font-semibold border border-accent/20">4 Slices Bread</span>
+                            <span class="px-3 py-1 bg-cream rounded-full text-xs font-semibold border border-accent/20">2 Eggs</span>
+                            <span class="px-3 py-1 bg-cream rounded-full text-xs font-semibold border border-accent/20">Cucumbers/Greens</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4">
+                        <button onclick="toggleInstructions('steps-3')" class="w-full py-4 border-2 border-primary hover:bg-primary hover:text-white transition-all rounded-xl font-bold uppercase text-xs tracking-widest">
+                            View Step-by-Step
+                        </button>
+                        <div id="steps-3" class="hidden mt-4 space-y-4 text-sm animate-fade-up">
+                            <p><strong>1. Toast:</strong> Brown the bread until firm.</p>
+                            <p><strong>2. Fry:</strong> Cook eggs sunny-side up in a small skillet.</p>
+                            <p><strong>3. Build:</strong> Spread catfish salad on toast, layer vegetables.</p>
+                            <p><strong>4. Finish:</strong> Place egg on top, crown with toast, and slice diagonally.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="h-[400px] md:h-auto order-1 md:order-2">
+                <img src='https://opal.google/board/blobs/9e125448-c0ef-4a97-9496-17a8ab02d24b' alt='Catfish Salad Club' class="w-full h-full object-cover" />
+            </div>
+        </article>
+
+        <!-- Recipe 4: Savory Skillet -->
+        <article id="recipe-3" class="relative">
+            <div class="absolute -top-10 -left-10 w-40 h-40 bg-accent/10 rounded-full blur-3xl"></div>
+            <div class="relative grid md:grid-cols-12 gap-8 items-stretch">
+                <div class="md:col-span-8 rounded-3xl overflow-hidden shadow-2xl">
+                    <div class="aspect-video relative">
+                        <img src='https://opal.google/board/blobs/238ce0c2-4432-44aa-8e67-c1f6d959548d' alt='Savory Skillet' class="w-full h-full object-cover" />
+                        <div class="absolute inset-0 bg-gradient-to-r from-primary/60 to-transparent flex items-end p-8">
+                            <h2 class="text-white text-4xl md:text-6xl font-display italic">The Skillet <br/><span class="text-amber-400">Masterpiece</span></h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-4 flex flex-col gap-4">
+                    <div class="bg-accent p-8 rounded-3xl text-white h-full flex flex-col justify-center shadow-xl transform transition-transform hover:-rotate-1">
+                        <h3 class="text-2xl font-display italic mb-4">Quick Breakdown</h3>
+                        <ul class="space-y-4 text-sm font-medium">
+                            <li class="flex justify-between border-b border-white/20 pb-2"><span>Prep Time</span> <span>10m</span></li>
+                            <li class="flex justify-between border-b border-white/20 pb-2"><span>Cook Time</span> <span>25m</span></li>
+                            <li class="flex justify-between border-b border-white/20 pb-2"><span>Difficulty</span> <span>Medium</span></li>
+                            <li class="flex justify-between border-b border-white/20 pb-2"><span>Serves</span> <span>2-3</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-8 grid md:grid-cols-3 gap-8">
+                <div class="md:col-span-1 space-y-4">
+                    <h4 class="font-bold text-accent uppercase text-xs tracking-widest">Core Components</h4>
+                    <p class="text-sm font-semibold leading-relaxed">1 lb Meat (cubed), 2 cups diced Vegetables, 2 Eggs, Oil, Salt & Pepper.</p>
+                </div>
+                <div class="md:col-span-2 glass-card p-8 rounded-3xl">
+                    <h4 class="font-bold text-primary uppercase text-xs tracking-widest mb-6">Culinary Execution</h4>
+                    <div class="grid md:grid-cols-2 gap-x-8 gap-y-4 text-sm leading-relaxed text-muted">
+                        <p><span class="font-bold text-accent mr-2">Step 1:</span> Sear meat cubes in high heat for 5-7 mins until browned.</p>
+                        <p><span class="font-bold text-accent mr-2">Step 2:</span> Add veggies, cover, and cook for 8-10 mins until tender.</p>
+                        <p><span class="font-bold text-accent mr-2">Step 3:</span> Create two wells in the mixture; crack eggs directly in.</p>
+                        <p><span class="font-bold text-accent mr-2">Step 4:</span> Cover and cook 3-4 mins until whites are set but yolks are runny.</p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Interactive Elements & Scripts -->
+    <script>
+        function toggleInstructions(id) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                el.classList.add('block');
+            } else {
+                el.classList.add('hidden');
+                el.classList.remove('block');
+            }
+        }
+
+        // Header Scroll Effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('py-2', 'shadow-lg');
+                header.classList.remove('py-4');
+            } else {
+                header.classList.remove('py-2', 'shadow-lg');
+                header.classList.add('py-4');
+            }
+        });
+
+        // Simple Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-up');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('article').forEach(article => {
+            article.style.opacity = '0';
+            observer.observe(article);
+        });
+    </script>
+</body>
+</html>
